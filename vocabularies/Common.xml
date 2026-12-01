@@ -1226,28 +1226,13 @@ followed by URL parameters
       -->
 
       <Term Name="DraftNode" Type="Common.DraftNodeType" Nullable="false" AppliesTo="EntitySet">
-        <Annotation Term="Core.Revisions">
-          <Collection>
-            <Record>
-              <PropertyValue Property="Kind" EnumMember="Core.RevisionKind/Deprecated" />
-              <PropertyValue Property="Description" String="Draft nodes are marked with [`DraftManagedBy`](#DraftManagedBy)" />
-            </Record>
-          </Collection>
-        </Annotation>
         <Annotation Term="Core.Description">
           <String>Entities in this set are parts of business documents that support the draft pattern</String>
         </Annotation>
       </Term>
 
       <ComplexType Name="DraftNodeType">
-        <Annotation Term="Core.Revisions">
-          <Collection>
-            <Record>
-              <PropertyValue Property="Kind" EnumMember="Core.RevisionKind/Deprecated" />
-              <PropertyValue Property="Description" String="The deprecated term [`DraftNode`](#DraftNode) effectively only tags the entity set, its value is an empty record" />
-            </Record>
-          </Collection>
-        </Annotation>
+        <Annotation Term="Core.Description" String="This effectively only tags the entity set, its value is an empty record" />
         <Property Name="PreparationAction" Type="Common.QualifiedName">
           <Annotation Term="Core.Revisions">
             <Collection>
@@ -1271,23 +1256,6 @@ followed by URL parameters
           <Annotation Term="Core.Description" String="Function that validates whether a draft document is ready for activation" />
         </Property>
       </ComplexType>
-
-      <Term Name="DraftActivationVia" Type="Core.SimpleIdentifier" Nullable="false" AppliesTo="EntitySet">
-        <Annotation Term="Core.Revisions">
-          <Collection>
-            <Record>
-              <PropertyValue Property="Kind" EnumMember="Core.RevisionKind/Deprecated" />
-              <PropertyValue Property="Description" String="Use [`DraftManagedBy`](#DraftManagedBy) instead" />
-            </Record>
-          </Collection>
-        </Annotation>
-        <Annotation Term="Core.Description" String="Draft entities in this set are indirectly activated via draft entities in the referenced entity set" />
-      </Term>
-
-      <Term Name="DraftManagedBy" Type="Core.SimpleIdentifier" Nullable="false" AppliesTo="EntitySet">
-        <Annotation Term="Core.Description" String="Draft entities in this set are managed by draft entities in the referenced root entity set" />
-        <Annotation Term="Core.LongDescription" String="Marks an entity set as a draft node whose full draft lifecycle (create, prepare, activate, discard, delete) is managed by the referenced root entity set" />
-      </Term>
 
       <Term Name="EditableFieldFor" Type="Edm.PropertyPath" Nullable="false" AppliesTo="Property">
         <Annotation Term="Core.Description" String="The annotated property is an editable field for the referenced key property" />
