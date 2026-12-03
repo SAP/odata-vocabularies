@@ -156,8 +156,8 @@ a collection of business object instances, e.g. as a list or table.</String>
       </Term>
       <ComplexType Name="CardItemType">
         <Annotation Term="Common.Experimental" />
-        <Property Name="Header" Type="Edm.AnnotationPath" Nullable="false">
-          <Annotation Term="Core.Description" String="Points to a UI.HeaderInfo annotation defining the card header." />
+        <Property Name="Header" Type="Edm.AnnotationPath" Nullable="true">
+          <Annotation Term="Core.Description" String="Points to a UI.HeaderInfo annotation defining the card header. If not specified, the UI falls back to the default entity header." />
           <Annotation Term="Validation.AllowedTerms">
             <Collection>
               <String>UI.HeaderInfo</String>
